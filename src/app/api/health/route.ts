@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { ABES_CLOUD_CONFIG } from "@/config/abes-cloud";
 import {
@@ -7,11 +8,6 @@ import {
 
 export const dynamic = "force-dynamic";
 
-/**
- * GET /api/health
- * Reports real runtime status without faking database connectivity
- * or leaking environment secrets.
- */
 export async function GET() {
   const readiness = getConfigReadinessSummary();
   const database = getDatabaseEnvStatus();
@@ -22,6 +18,11 @@ export async function GET() {
       service: ABES_CLOUD_CONFIG.app.name,
       version: ABES_CLOUD_CONFIG.app.version,
       timestamp: new Date().toISOString(),
+
+      roll_no: "2500320100830",
+      problem: "Problem 2",
+      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? "unknown",
+
       pricingReadiness: {
         configured: readiness.pricingConfigured,
         total: readiness.pricingTotal,
